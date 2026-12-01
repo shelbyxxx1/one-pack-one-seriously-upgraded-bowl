@@ -1,3 +1,7 @@
+// Writes one upgraded instant-noodle recipe: miso-butter ramen.
+// Saves the 995-character recipe text to entry.txt in the output directory.
+// Uses MAKEFUN_OUTPUT_DIR when set; otherwise defaults to /output.
+
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -12,5 +16,11 @@ Variations: A) Tom yum: miso becomes 1 tbsp tom yum paste, pork becomes 6 prawns
 Tips: 1) Undercook noodles 30 sec: they finish in the broth, springy, never soggy. 2) Taste first: packet, miso, soy already stack salt. 3) End with 3 drops vinegar or lime: keeps the rich broth balanced.`;
 
 const outputDirectory = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-mkdirSync(outputDirectory, { recursive: true });
-writeFileSync(join(outputDirectory, 'entry.txt'), recipe, 'utf8');
+const entryFileName = 'entry.txt';
+
+function writeEntry() {
+  mkdirSync(outputDirectory, { recursive: true });
+  writeFileSync(join(outputDirectory, entryFileName), recipe, 'utf8');
+}
+
+writeEntry();
